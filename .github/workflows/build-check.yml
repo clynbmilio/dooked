@@ -1,0 +1,22 @@
+name: Build check
+
+on:
+  push:
+    branches:
+      - codex/dns-history-build-check-3
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libboost-dev libssl-dev
+      - name: Configure
+        run: cmake -S dooked -B dooked/build
+      - name: Build
+        run: cmake --build dooked/build --parallel 2
